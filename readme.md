@@ -1,61 +1,211 @@
-##Emotion-Aware Object Detection Pipeline
+<div align="center">
 
-A real-time Computer Vision project that combines YOLOv8 Person Detection with DeepFace Emotion Recognition to detect people in a video stream and classify their facial emotions.
+# Emotion-Aware Object Detection Pipeline
 
-The system can work with:
+### Real-Time Computer Vision using YOLOv8 + DeepFace
 
-Live Webcam Feed
-Recorded Video Files
-Emotion Recognition using DeepFace
-Person Detection & Tracking using YOLOv8
-Performance Evaluation using FER2013 Dataset
-Project Overview
+Detect people in real-time and recognize their facial emotions from webcam feeds or video files using modern deep learning techniques.
 
-This project performs two tasks simultaneously:
+<img src="https://img.shields.io/badge/Python-3.10%2B-blue">
+<img src="https://img.shields.io/badge/YOLOv8-Ultralytics-green">
+<img src="https://img.shields.io/badge/DeepFace-Emotion%20Recognition-orange">
+<img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-red">
 
-Person Detection
-Uses YOLOv8 to detect people in each frame.
-Tracks detected persons across frames.
-Emotion Recognition
-Extracts the face region from detected persons.
-Uses DeepFace's FER model to classify emotions.
-Visualization
-Draws bounding boxes around detected persons.
-Displays detected emotions with confidence scores.
-Features
-Real-time webcam support
-Video file processing
-Person tracking
-Emotion detection
-Confidence score display
-Emotion-based color coding
-Model evaluation utilities
-Confusion matrix generation
-FER2013 benchmark testing
-Tech Stack
-Component	Technology
-Object Detection	YOLOv8
-Face Emotion Recognition	DeepFace
-Computer Vision	OpenCV
-Machine Learning	Scikit-Learn
-Visualization	Matplotlib
-Dataset	FER2013
-Project Structure
+</div>
+
+---
+
+## Project Overview
+
+This project combines:
+
+### Person Detection
+
+* YOLOv8 detects people in video frames.
+* Multi-person tracking support.
+* Real-time inference.
+
+### Emotion Recognition
+
+* DeepFace FER model classifies facial emotions.
+* Confidence score generation.
+* Supports multiple emotions.
+
+### Visualization
+
+* Bounding boxes around detected persons.
+* Emotion labels and confidence scores.
+* Tracking IDs for each detected individual.
+
+---
+
+## Features
+
+✔ Real-time Webcam Support
+
+✔ Video File Processing
+
+✔ Person Detection using YOLOv8
+
+✔ Emotion Recognition using DeepFace
+
+✔ Person Tracking
+
+✔ Emotion-based Color Coding
+
+✔ Confidence Score Display
+
+✔ FER2013 Dataset Evaluation
+
+✔ Confusion Matrix Generation
+
+✔ Performance Metrics Reporting
+
+---
+
+## Technology Stack
+
+| Component           | Technology   |
+| ------------------- | ------------ |
+| Object Detection    | YOLOv8       |
+| Emotion Recognition | DeepFace     |
+| Computer Vision     | OpenCV       |
+| Machine Learning    | Scikit-Learn |
+| Data Processing     | NumPy        |
+| Visualization       | Matplotlib   |
+| Dataset             | FER2013      |
+
+---
+
+## Project Structure
+
+```text
 project/
 │
 ├── cvProject.ipynb
 ├── confusion_matrix.png
-└── README.md
-Requirements
-Python Version
+├── README.md
+│
+├── fer2013/
+│   ├── train/
+│   └── test/
+│
+└── yolov8n.pt
+```
+
+---
+
+## Dataset Information
+
+### FER2013 Dataset
+
+The Facial Expression Recognition 2013 (FER2013) dataset is a benchmark dataset for emotion recognition tasks.
+
+### Dataset Statistics
+
+| Category          | Count  |
+| ----------------- | ------ |
+| Training Images   | 28,709 |
+| Validation Images | 3,589  |
+| Test Images       | 3,589  |
+| Total Images      | 35,887 |
+
+### Supported Emotions
+
+| Emotion  |
+| -------- |
+| Angry    |
+| Disgust  |
+| Fear     |
+| Happy    |
+| Sad      |
+| Surprise |
+| Neutral  |
+
+### Image Specifications
+
+* Resolution: **48 × 48 pixels**
+* Format: Grayscale
+* Face-centered images
+
+---
+
+## Dataset Setup
+
+### Option 1: Download from Kaggle
+
+Dataset Link:
+
+https://www.kaggle.com/datasets/msambare/fer2013
+
+After downloading:
+
+```text
+project/
+└── fer2013/
+    ├── train/
+    └── test/
+```
+
+---
+
+### Option 2: Download Programmatically
+
+```python
+import kagglehub
+
+path = kagglehub.dataset_download("msambare/fer2013")
+
+print(path)
+```
+
+---
+
+## Requirements
+
+### Python Version
+
+```text
 Python 3.10 – 3.12
+```
 
-DeepFace may have compatibility issues with Python 3.13+.
+> DeepFace may have compatibility issues with Python 3.13 and newer versions.
 
-Required Libraries
+---
 
-Install all dependencies:
+## Installation
 
+### Clone Repository
+
+```bash
+git clone https://github.com/your-username/emotion-aware-object-detection.git
+
+cd emotion-aware-object-detection
+```
+
+### Create Virtual Environment
+
+Windows:
+
+```bash
+python -m venv venv
+
+venv\Scripts\activate
+```
+
+Linux/Mac:
+
+```bash
+python3 -m venv venv
+
+source venv/bin/activate
+```
+
+---
+
+### Install Dependencies
+
+```bash
 pip install ultralytics
 pip install deepface
 pip install opencv-python
@@ -63,97 +213,82 @@ pip install numpy
 pip install matplotlib
 pip install scikit-learn
 pip install kagglehub
+```
 
-Or install everything at once:
+Or:
 
+```bash
 pip install ultralytics deepface opencv-python numpy matplotlib scikit-learn kagglehub
-Dataset Setup
+```
 
-This project uses the FER2013 dataset for emotion evaluation.
+---
 
-Option 1: Download from Kaggle
+## Model Downloads
 
-Dataset:
+### YOLOv8
 
-FER2013 Dataset
+Automatically downloads:
 
-Download manually from:
-
-https://www.kaggle.com/datasets/msambare/fer2013
-
-Extract it into:
-
-project/
-└── fer2013/
-    ├── train/
-    └── test/
-Option 2: Download Programmatically
-
-The notebook contains code that automatically downloads FER2013 using KaggleHub:
-
-import kagglehub
-
-path = kagglehub.dataset_download("msambare/fer2013")
-print(path)
-Model Downloads
-YOLOv8
-
-The first run automatically downloads:
-
+```text
 yolov8n.pt
+```
 
-Approximate size:
+Approximate Size:
 
-6 MB
-DeepFace Emotion Model
+```text
+~6 MB
+```
 
-On first execution DeepFace downloads pre-trained FER weights.
+---
 
-Approximate size:
+### DeepFace Emotion Model
 
+Downloads automatically during first execution.
+
+Approximate Size:
+
+```text
 ~500 MB
+```
 
-Internet connection is required during the first run.
+Internet connection is required during first use.
 
-Running the Project
-Webcam Mode
-python main.py --source webcam
+---
 
-This opens the default webcam and starts real-time emotion-aware person detection.
+## How the System Works
 
-Video File Mode
-python main.py --source video --path videos/sample.mp4
+### Step 1 — Frame Acquisition
 
-Example:
+Input source:
 
-python main.py --source video --path test_video.mp4
-How It Works
-Step 1: Frame Capture
+* Webcam
+* Video File
 
-Frames are captured from:
+---
 
-Webcam
-Video File
-Step 2: Person Detection
+### Step 2 — Person Detection
 
 YOLOv8 detects:
 
+```text
 Class 0 = Person
+```
 
-Bounding boxes are generated for each detected person.
+Bounding boxes are generated around detected individuals.
 
-Step 3: Face Region Extraction
+---
 
-For every detected person:
+### Step 3 — Face Region Extraction
 
-Upper 40% of body box
+The upper 40% of each detected person's bounding box is extracted as the probable facial region.
 
-is cropped as the probable face region.
+---
 
-Step 4: Emotion Analysis
+### Step 4 — Emotion Recognition
 
 DeepFace predicts:
 
+```text
 Happy
 Sad
 Angry
@@ -161,133 +296,247 @@ Fear
 Surprise
 Disgust
 Neutral
+```
 
 and returns confidence scores.
 
-Step 5: Annotation
+---
 
-The system draws:
+### Step 5 — Annotation
 
-Bounding Box
-Emotion Label
-Confidence Score
-Tracking ID
+The system overlays:
 
-on the frame.
+* Bounding Boxes
+* Emotion Labels
+* Confidence Scores
+* Tracking IDs
 
-Emotion Color Mapping
-Emotion	Color
-Happy	Green
-Sad	Blue
-Angry	Red
-Surprise	Orange
-Fear	Purple
-Disgust	Olive
-Neutral	Gray
-Unknown	Gray
-Evaluation
+onto the video frame.
 
-The notebook includes evaluation functions for both models.
+---
 
-YOLOv8 Evaluation
+## Running the Project
 
-Run:
+### Webcam Mode
 
+```bash
+python main.py --source webcam
+```
+
+Starts real-time emotion-aware person detection.
+
+---
+
+### Video Mode
+
+```bash
+python main.py --source video --path videos/sample.mp4
+```
+
+Example:
+
+```bash
+python main.py --source video --path test_video.mp4
+```
+
+---
+
+## Emotion Color Mapping
+
+| Emotion  | Color  |
+| -------- | ------ |
+| Happy    | Green  |
+| Sad      | Blue   |
+| Angry    | Red    |
+| Surprise | Orange |
+| Fear     | Purple |
+| Disgust  | Olive  |
+| Neutral  | Gray   |
+| Unknown  | Gray   |
+
+---
+
+## Evaluation
+
+### YOLOv8 Evaluation
+
+```python
 evaluate_yolo_detector()
+```
 
-Metrics reported:
+Metrics:
 
-mAP50
-mAP50-95
-Precision
-Recall
-Emotion Recognition Evaluation
+* mAP50
+* mAP50-95
+* Precision
+* Recall
 
-Run:
+---
 
+### Emotion Recognition Evaluation
+
+```python
 evaluate_emotion_recognizer(
     dataset_dir="fer2013/test"
 )
+```
 
 Outputs:
 
-Classification Report
-Accuracy Metrics
-Confusion Matrix
-Sample Output
+* Classification Report
+* Accuracy Score
+* Confusion Matrix
+
+---
+
+## Sample Output
+
+```text
 Person #3
+
 Emotion: Happy
+
 Confidence: 96.4%
+```
 
 Displayed directly above the detected person.
 
-Performance Notes
-Recommended Hardware
+---
 
-Minimum:
+## Performance
 
-Intel i5 / Ryzen 5
-8 GB RAM
+### Recommended Hardware
 
-Recommended:
+#### Minimum
 
-NVIDIA GPU
-CUDA-enabled PyTorch
-Expected FPS
-Hardware	FPS
-CPU Only	5–15 FPS
-Mid-range GPU	20–40 FPS
-High-end GPU	40+ FPS
-Common Issues
-DeepFace Not Installed
+* Intel i5 / Ryzen 5
+* 8 GB RAM
+
+#### Recommended
+
+* NVIDIA GPU
+* CUDA-enabled PyTorch
+
+---
+
+### Expected FPS
+
+| Hardware      | FPS   |
+| ------------- | ----- |
+| CPU Only      | 5–15  |
+| Mid-Range GPU | 20–40 |
+| High-End GPU  | 40+   |
+
+---
+
+## Common Issues
+
+### DeepFace Not Installed
+
+Error:
+
+```text
 ModuleNotFoundError: No module named 'deepface'
+```
 
 Fix:
 
+```bash
 pip install deepface
-Webcam Cannot Open
-Error: Cannot open webcam
+```
 
-Possible causes:
+---
 
-Webcam already in use
-Permission denied
-Wrong camera index
-Face Not Detected
+### Webcam Cannot Open
+
+Error:
+
+```text
+Cannot open webcam
+```
+
+Possible Causes:
+
+* Webcam already in use
+* Camera permissions disabled
+* Wrong camera index
+
+---
+
+### Face Not Detected
+
+Error:
+
+```text
 Face could not be detected
+```
 
-Possible solutions:
+Fix:
 
-Improve lighting
-Move closer to camera
-Set:
+```python
 enforce_detection=False
+```
 
 inside DeepFace analysis.
 
-Slow Performance
+---
 
-Try:
+### Slow Performance
 
-Using GPU acceleration
-Reducing frame resolution
-Skipping alternate frames
-Future Improvements
-Custom emotion classification model
-Multi-face emotion detection
-Emotion analytics dashboard
-Emotion trend tracking
-Age and gender prediction
-Crowd sentiment analysis
-Edge deployment on Raspberry Pi / Jetson Nano
-Learning Outcomes
+Suggestions:
 
-Through this project, you will gain experience with:
+* Enable GPU acceleration
+* Reduce frame resolution
+* Skip alternate frames
+* Use smaller YOLO models
 
-Computer Vision
-Object Detection
-Face Analysis
-Emotion Recognition
-Real-Time Video Processing
-Model Evaluation
-Deep Learning Applications
+---
+
+## Future Improvements
+
+* Custom Emotion Recognition Model
+* Multi-Face Emotion Detection
+* Emotion Analytics Dashboard
+* Emotion Trend Analysis
+* Age Prediction
+* Gender Prediction
+* Crowd Sentiment Analysis
+* Raspberry Pi Deployment
+* Jetson Nano Deployment
+
+---
+
+## Learning Outcomes
+
+Through this project you will gain hands-on experience in:
+
+* Computer Vision
+* Deep Learning
+* Object Detection
+* Emotion Recognition
+* OpenCV
+* YOLOv8
+* DeepFace
+* Real-Time Video Processing
+* Model Evaluation
+* Dataset Benchmarking
+
+---
+
+## Author
+
+Developed as a Computer Vision project demonstrating the integration of:
+
+**YOLOv8 + DeepFace + OpenCV**
+
+for real-time emotion-aware object detection.
+
+---
+
+<div align="center">
+
+### If you found this project useful, consider giving it a star.
+
+⭐ Star the Repository
+
+</div>
