@@ -1,0 +1,22 @@
+Dataset Information
+FER2013 Dataset
+
+This project uses the FER2013 (Facial Expression Recognition 2013)
+ dataset for evaluating emotion recognition performance.
+
+FER2013
+
+FER2013 is one of the most widely used benchmark datasets for
+facial emotion recognition and was introduced as part of the Kaggle Facial
+Expression Recognition Challenge.
+
+
+I have directly imported the dataset from KAGGLE
+using import kagglehub function
+
+Dataset Statistics
+Total Images -	35,887
+Image Size -	48 × 48 pixels
+Color Format	- Grayscale
+Number of Classes -	7
+Dataset Type -	Facial Emotion Recognition
